@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust Tours | Book Your Next Adventure</title>
+    <!-- Using Inter for a clean, modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #007bff; /* Blue for travel and trust */
+            --secondary-color: #28a745; /* Green for success/nature */
+            --background-light: #f8f9fa;
+            --text-dark: #343a40;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+        }
+
+        /* 1. HEADER AND NAVIGATION */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav li {
+            margin-left: 25px;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* 2. HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(0, 123, 255, 0.7), rgba(0, 123, 255, 0.7)), 
+                      url('https://placehold.co/1200x500/007bff/ffffff?text=Travel+The+World') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* 3. TOUR PACKAGES & GALLERY GRID */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .package-card, .gallery-item {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .package-card:hover, .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+        
+        .card-content p {
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Gallery specific styles */
+        .gallery-item {
+            position: relative;
+            text-align: center;
+            box-shadow: none;
+            border: 1px solid #ddd;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            color: var(--white);
+            padding: 10px;
+            font-weight: 600;
+        }
+
+        /* 4. BOOKING FORM */
+        #booking {
+            background-color: var(--background-light);
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        
+        /* Message Box */
+        #booking-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: none;
+            text-align: center;
+        }
+
+        /* 5. TRAVEL TIPS */
+        #tips {
+            background-color: var(--white);
+        }
+        
+        .tips-list {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .tip-item {
+            background: var(--background-light);
+            padding: 20px;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        
+        .tip-item h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        /* 6. FOOTER */
+        footer {
+            background-color: var(--text-dark);
+            color: #ccc;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--primary-color);
+        }
+
+        /* RESPONSIVENESS */
+        @media (max-width: 768px) {
+            h2 { font-size: 2rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1rem; }
+
+            .navbar {
+                flex-direction: column;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 10px;
+            }
+            nav li {
+                margin: 5px 10px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER & NAVIGATION -->
+    <header>
+        <div class="navbar container">
+            <a href="#" class="logo">Wanderlust Tours</a>
+            <nav>
+                <ul>
+                    <li><a href="#packages">Packages</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#booking">Book Now</a></li>
+                    <li><a href="#tips">Tips</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="hero">
+        <h1>Your Next Great Adventure Awaits</h1>
+        <p>Explore breathtaking destinations with our expertly curated tour packages.</p>
+        <a href="#packages" class="btn btn-primary">Discover Tours <i class="fas fa-arrow-down"></i></a>
+    </section>
+
+    <!-- 3. TOUR PACKAGES SECTION -->
+    <section id="packages">
+        <div class="container">
+            <h2>Featured Tour Packages</h2>
+            <div class="card-grid">
+                
+                <!-- Package 1: Asia -->
+                <div class="package-card">
+                    <img src="https://placehold.co/400x200/4c98f5/ffffff?text=Bali+Sunrise" alt="Bali Sunrise" class="card-img">
+                    <div class="card-content">
+                        <h3>Enchanting Bali Getaway</h3>
+                        <p>7 Days, 6 Nights: Explore temples, rice paddies, and stunning beaches. Includes flights and luxury stay.</p>
+                        <div class="price">₹45,000</div>
+                        <a href="#booking" class="btn btn-primary">Book This Tour</a>
+                    </div>
+                </div>
+
+                <!-- Package 2: Europe -->
+                <div class="package-card">
+                    <img src="https://placehold.co/400x200/77d97e/000000?text=Swiss+Alps" alt="Swiss Alps" class="card-img">
+                    <div class="card-content">
+                        <h3>Swiss Alps & Lakes Expedition</h3>
+                        <p>9 Days, 8 Nights: Train journeys, mountain vistas, and charming villages across Switzerland.</p>
+                        <div class="price">₹82,500</div>
+                        <a href="#booking" class="btn btn-primary">Book This Tour</a>
+                    </div>
+                </div>
+                
+                <!-- Package 3: Domestic India -->
+                <div class="package-card">
+                    <img src="https://placehold.co/400x200/ffbf00/000000?text=Rajasthan+Fort" alt="Rajasthan Fort" class="card-img">
+                    <div class="card-content">
+                        <h3>Royal Rajasthan Heritage Trail</h3>
+                        <p>5 Days, 4 Nights: Discover the palaces and history of Jaipur and Udaipur. All-inclusive heritage hotels.</p>
+                        <div class="price">₹28,999</div>
+                        <a href="#booking" class="btn btn-primary">Book This Tour</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <!-- 4. DESTINATION GALLERY -->
+    <section id="gallery">
+        <div class="container">
+            <h2>Destination Gallery</h2>
+            <div class="card-grid">
+                
+                <div class="gallery-item">
+                    <img src="https://placehold.co/400x300/e66c4c/ffffff?text=Desert+Safari" alt="Desert Safari" class="card-img">
+                    <div class="gallery-caption">Dubai</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://placehold.co/400x300/a2d2ff/000000?text=Floating+Market" alt="Floating Market" class="card-img">
+                    <div class="gallery-caption">Thailand</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://placehold.co/400x300/ffc107/000000?text=Taj+Mahal" alt="Taj Mahal" class="card-img">
+                    <div class="gallery-caption">Agra, India</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://placehold.co/400x300/6f42c1/ffffff?text=Northern+Lights" alt="Northern Lights" class="card-img">
+                    <div class="gallery-caption">Iceland</div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ONLINE BOOKING SYSTEM -->
+    <section id="booking">
+        <div class="container">
+            <h2>Quick Booking Request</h2>
+            <form id="booking-form" class="booking-form">
+                <div class="form-group">
+                    <label for="fullName"><i class="fas fa-user"></i> Full Name:</label>
+                    <input type="text" id="fullName" required placeholder="Your Name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email:</label>
+                    <input type="email" id="email" required placeholder="Your Email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="destination"><i class="fas fa-globe-asia"></i> Preferred Destination/Package:</label>
+                    <select id="destination" required>
+                        <option value="">-- Select Package --</option>
+                        <option value="Bali">Enchanting Bali Getaway</option>
+                        <option value="Switzerland">Swiss Alps & Lakes Expedition</option>
+                        <option value="Rajasthan">Royal Rajasthan Heritage Trail</option>
+                        <option value="Custom">Custom Destination</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="travelDate"><i class="fas fa-calendar-alt"></i> Approximate Travel Date:</label>
+                    <input type="date" id="travelDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="guests"><i class="fas fa-users"></i> Number of Travelers:</label>
+                    <input type="number" id="guests" min="1" max="10" value="2" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Booking Request</button>
+            </form>
+            
+            <!-- JavaScript will populate this div -->
+            <div id="booking-message"></div>
+        </div>
+    </section>
+
+    <!-- 6. TRAVEL TIPS SECTION -->
+    <section id="tips">
+        <div class="container">
+            <h2>Essential Travel Tips</h2>
+            <div class="tips-list">
+                <div class="tip-item">
+                    <h4><i class="fas fa-plane-departure"></i> 1. Smart Packing</h4>
+                    <p>Always roll your clothes instead of folding them to save space and minimize wrinkles. Use packing cubes!</p>
+                </div>
+                <div class="tip-item">
+                    <h4><i class="fas fa-money-check-alt"></i> 2. Budget Buffer</h4>
+                    <p>Allocate 15-20% of your total budget for unexpected expenses, delays, or emergency purchases.</p>
+                </div>
+                <div class="tip-item">
+                    <h4><i class="fas fa-wifi"></i> 3. Local Connectivity</h4>
+                    <p>Buy a local SIM card upon arrival rather than relying on expensive international roaming plans from your home country.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Wanderlust Tours. All rights reserved.</p>
+            <p>Contact us: <a href="mailto:info@wanderlusttours.com">info@wanderlusttours.com</a> | Follow us on <a href="#">Social Media</a></p>
+        </div>
+    </footer>
+
+
+    <!-- --- JAVASCRIPT LOGIC --- -->
+    <script>
+        document.getElementById('booking-form').addEventListener('submit', function(event) {
+            // Prevent the default form submission (page reload)
+            event.preventDefault();
+
+            // Get form values
+            const fullName = document.getElementById('fullName').value;
+            const destination = document.getElementById('destination').value;
+            const travelDate = document.getElementById('travelDate').value;
+            const guests = document.getElementById('guests').value;
+            
+            const messageElement = document.getElementById('booking-message');
+
+            if (destination === "") {
+                // Simple validation check
+                messageElement.style.display = 'block';
+                messageElement.style.backgroundColor = '#f8d7da';
+                messageElement.style.color = '#721c24';
+                messageElement.innerHTML = '<strong>Error:</strong> Please select a package or destination.';
+                return;
+            }
+
+            // Simulate booking confirmation
+            const successMessage = `
+                <i class="fas fa-check-circle"></i> 
+                <strong>Success!</strong> Thank you, ${fullName}. 
+                Your request for the <strong>${destination}</strong> package 
+                for ${guests} guests on ${travelDate} has been received. 
+                We will contact you shortly to finalize the details.
+            `;
+
+            messageElement.style.display = 'block';
+            messageElement.style.backgroundColor = '#d4edda';
+            messageElement.style.color = '#155724';
+            messageElement.innerHTML = successMessage;
+
+            // Clear the form after submission
+            this.reset();
+        });
+    </script>
+</body>
+</html>
